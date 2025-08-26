@@ -1,10 +1,11 @@
 import type { ApiResponse } from "@/lib/client";
 
-export type ArtistDetail = ApiResponse<"/api/artists/{id}">;
+type Artist = {
+  name: string;
+  bio?: string;
+};
 
-/**
- * Minimal artist bio
- */
+export type ArtistDetail = Artist;
 export function ArtistBio({ artist }: { artist: ArtistDetail }) {
   return (
     <section className="space-y-2">

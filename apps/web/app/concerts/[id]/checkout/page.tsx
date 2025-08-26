@@ -1,6 +1,4 @@
-/*
-Assignment (Problem): This page must be a Client Component. Make the necessary changes
-*/
+"use client";
 
 /* Client Side Rendering */
 
@@ -13,6 +11,7 @@ import { useParams } from "next/navigation";
 
 export default function CheckoutPage() {
   const { id } = useParams<{ id: string }>();
+
   const { data, isLoading, isError } = useQuery({
     queryKey: ["concert", id],
     queryFn: async () => {
@@ -29,7 +28,9 @@ export default function CheckoutPage() {
     },
   });
 
-  if (isError) return <p className="p-6">Error loading concert</p>;
+  if (isError) {
+    return <p className="p-6">Error loading concert</p>;
+  }
 
   return (
     <main className="container mx-auto px-4 py-6 space-y-4">
