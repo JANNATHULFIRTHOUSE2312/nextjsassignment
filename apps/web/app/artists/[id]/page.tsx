@@ -23,7 +23,7 @@ export default async function ArtistPage({ params }: PageProps) {
   if (error || !data) {
     return <div className="p-6">Failed to load</div>;
   }
-  const artistWithNoConcerts = { ...data, concerts: [] } as Artist;
+  const artistWithNoConcerts = { ...(data && typeof data === "object" ? data : {}), concerts: [] };
 
   return (
     <main className="container mx-auto px-4 py-6 space-y-4">
